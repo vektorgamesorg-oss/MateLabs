@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>$MATE LABS • No dejes a nadie atrás</title>
+  <meta name="description" content="Explora el MateVerse, staking con Take Profit mensual, comunidad épica y un futuro financiero descentralizado. $MATE no deja a nadie atrás."/>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --red-intense: #e63946;
+      --red-dark: #b32d38;
+      --dark-space: #0d0d12;
+      --dark-2: #12121a;
+      --white: #f8f9fa;
+      --light-gray: #c9d1d9;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: var(--dark-space);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: 'Orbitron', sans-serif; font-weight:700; }
+    .container { max-width:1280px; margin:0 auto; padding:0 24px; }
+
+    #particles-js { position:fixed; width:100%; height:100%; z-index:1; pointer-events:none; }
+
+    nav {
+      position:fixed; top:0; width:100%; z-index:1000;
+      background:rgba(13,13,18,0.85); backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(230,57,70,0.2); padding:16px 0;
+    }
+    .nav-container { display:flex; justify-content:space-between; align-items:center; }
+    .logo { font-size:2.2rem; font-weight:900; color:var(--red-intense); letter-spacing:3px; }
+
+    .nav-links a {
+      color:var(--light-gray); text-decoration:none; margin-left:32px; font-weight:500; transition:color 0.3s;
+    }
+    .nav-links a:hover { color:var(--red-intense); }
+
+    #hero {
+      min-height:100vh; display:flex; align-items:center; position:relative;
+      background: linear-gradient(rgba(0,0,0,0.6), var(--dark-space) 70%), url('https://thumbs.dreamstime.com/b/vivid-blues-oranges-purples-creating-futuristic-alien-world-surreal-landscape-large-ringed-planet-two-moons-starry-422230577.jpg') center/cover no-repeat;
+    }
+    .hero-content { position:relative; z-index:10; text-align:center; }
+    .hero-title {
+      font-size: clamp(5rem, 14vw, 12rem); line-height:0.9; margin-bottom:1.5rem;
+      background: linear-gradient(90deg, #ff4d4d, #e63946, #ff3366);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .hero-subtitle { font-size:clamp(1.5rem, 4.5vw, 2.2rem); max-width:820px; margin:0 auto 3.5rem; color:var(--light-gray); line-height:1.4; }
+
+    .btn-primary {
+      display:inline-block; background:var(--red-intense); color:white;
+      font-size:1.4rem; font-weight:600; padding:20px 56px; border-radius:50px;
+      text-decoration:none; transition:all 0.3s; box-shadow:0 12px 35px rgba(230,57,70,0.4);
+    }
+    .btn-primary:hover { transform:translateY(-5px); box-shadow:0 25px 60px rgba(230,57,70,0.55); background:#ff3366; }
+
+    section { padding:160px 0 110px; position:relative; }
+    h2 {
+      font-size:4.5rem; text-align:center; margin-bottom:3.5rem;
+      background:linear-gradient(90deg, var(--red-intense), #ff4d4d);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
+
+    .feature-img {
+      width:100%; height:280px; object-fit:cover; border-radius:16px; margin-bottom:1.8rem;
+      box-shadow:0 10px 30px rgba(0,0,0,0.6); border:1px solid rgba(230,57,70,0.25);
+    }
+
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(340px,1fr)); gap:32px; margin-top:4rem; }
+    .card {
+      background:rgba(18,18,26,0.75); border:1px solid rgba(230,57,70,0.2);
+      border-radius:16px; padding:36px 28px; transition:all 0.4s; backdrop-filter:blur(10px);
+    }
+    .card:hover { transform:translateY(-14px); border-color:var(--red-intense); box-shadow:0 25px 70px rgba(230,57,70,0.25); }
+
+    .card h3 { font-size:2.2rem; margin-bottom:1.2rem; color:var(--red-intense); }
+
+    .social-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:28px; margin:3.5rem 0; }
+    .social-icon {
+      width:90px; height:90px; border-radius:50%; background:rgba(230,57,70,0.15);
+      display:flex; align-items:center; justify-content:center; font-size:2.5rem; color:var(--red-intense);
+      transition:all 0.3s;
+    }
+    .social-icon:hover { background:var(--red-intense); color:white; transform:scale(1.2); }
+
+    .roadmap { max-width:920px; margin:5rem auto 0; }
+    .phase { display:flex; align-items:flex-start; margin-bottom:3.5rem; gap:2.5rem; }
+    .phase-number {
+      width:90px; height:90px; background:var(--red-intense); border-radius:50%;
+      display:flex; align-items:center; justify-content:center; font-size:2.5rem; font-weight:900; flex-shrink:0;
+    }
+
+    footer { padding:100px 0 50px; text-align:center; border-top:1px solid rgba(230,57,70,0.2); background:rgba(13,13,18,0.95); }
+
+    @media (max-width:768px) {
+      .hero-title { font-size:7rem; }
+      section { padding:110px 0 90px; }
+      h2 { font-size:3.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="particles-js"></div>
+
+  <nav>
+    <div class="container nav-container">
+      <div class="logo">$MATE LABS</div>
+      <div class="nav-links">
+        <a href="#que-es">Qué es</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#comprar">Comprar</a>
+        <a href="#comunidad">Comunidad</a>
+        <a href="#roadmap">Roadmap</a>
+      </div>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="hero-title">$MATE LABS</h1>
+        <p class="hero-subtitle">
+          $MATE no deja a nadie atrás.<br>
+          Explora MateVerse (NFT + Gaming), staking, Take Profit mensual y futuros proyectos galácticos.
+        </p>
+        <a href="https://www.binance.com/es/pay" target="_blank" class="btn-primary">
+          Tomate tu $MATE 🚀
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="que-es">
+    <div class="container">
+      <h2>¿Qué es $MATE?</h2>
+      <div style="max-width:820px; margin:0 auto; text-align:center; font-size:1.35rem; line-height:1.7; color:var(--light-gray);">
+        <p>$MATE empezó como memecoin... pero evolucionó a algo mucho más grande.</p>
+        <p>Staking real, Take Profit mensual automático, MateVerse con NFTs jugables y un roadmap hacia finanzas comunitarias descentralizadas.</p>
+        <p style="margin-top:3rem; font-weight:500;">Sólido. Divertido. Con destino interestelar.</p>
+      </div>
+      <div style="text-align:center; margin-top:5rem;">
+        <a href="#comprar" class="btn-primary">Explorar $MATE</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos" style="background:rgba(18,18,26,0.5);">
+    <div class="container">
+      <h2>Proyectos Destacados</h2>
+      <div class="grid-3">
+        <div class="card">
+          <img src="https://thumbs.dreamstime.com/b/alien-world-illustration-abstract-428133954.jpg" alt="MateVerse NFT + Gaming" class="feature-img">
+          <h3>MateVerse</h3>
+          <p>Universo NFT coleccionable + gaming P2E. Aventura, utilidad y recompensas en el ecosistema $MATE.</p>
+          <a href="https://matelabs.carrd.co/#" class="btn-primary" style="margin-top:1.8rem; padding:14px 36px;">Ver MateVerse</a>
+        </div>
+        <div class="card">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiLeE33jXKOJopynm0-ZZC8cHTKJH4calsXd0DR4Y_cgtUVuOHsY4RwBA5WNjNi3z8i2kjpERsn2LRzEbDKm1rAoVVMbpidOFYmJwrcEeQq-cPEUhoEo5kmyqezv4CuD_kKGOo6xoA34zwZVdoWGjhE9t9IIrFY7d5UmIKxkGIHZhAEmCOZCtdp0GxH4Rk/s2560/20240916052153_1.jpg" alt="ETF Comunitario" class="feature-img">
+          <h3>ETF Comunitario</h3>
+          <p>Inversión colectiva gestionada por la comunidad. Beneficios compartidos, poder en manos de los $MATE holders.</p>
+          <a href="https://matelabs.carrd.co/#" class="btn-primary" style="margin-top:1.8rem; padding:14px 36px;">Ver ETF</a>
+        </div>
+        <div class="card">
+          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhz219-6_4Lb_350SUlGjrJHRSGIcT2nEvbu357dMAKH131teQ5yiCMSe0v7XLWiDC_7z0xZXpvuyG5oMRsiAHUhyyzs3_jCaoXAS_cKtDkhhfFZvWjZAvsSalipIoiuO5thlLp3jEtiUOU/w1200-h630-p-k-no-nu/Rogue+Legacy+1.jpg" alt="Gaming en MateVerse" class="feature-img">
+          <h3>Gaming</h3>
+          <p>Mini-juegos épicos dentro de MateVerse. Diversión + $MATE rewards y NFTs exclusivos.</p>
+          <a href="https://matelabs.carrd.co/#" class="btn-primary" style="margin-top:1.8rem; padding:14px 36px;">Ver Gaming</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comprar">
+    <div class="container">
+      <h2>Cómo Comprar $MATE</h2>
+      <div style="text-align:center; font-size:1.4rem; max-width:800px; margin:0 auto 5rem; line-height:1.6;">
+        <p>Fácil. Seguro. Rápido.</p>
+        <p>Usa BNB o $MATE vía <strong>Binance Pay</strong> o <strong>MetaMask</strong>.</p>
+      </div>
+      <div style="text-align:center;">
+        <a href="https://www.binance.com/es/pay" target="_blank" class="btn-primary" style="font-size:1.6rem; padding:24px 68px;">
+          Comprar $MATE →
+        </a>
+      </div>
+      <div style="margin-top:6rem; text-align:center; color:var(--light-gray);">
+        <p>Contrato (BSC):</p>
+        <div style="background:rgba(230,57,70,0.15); padding:18px; border-radius:12px; display:inline-block; font-family:monospace; margin:1.2rem 0; word-break:break-all; font-size:1.1rem;">
+          0x9400666Be7424710c93133Ab926F9Ba50eb62bA7
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comunidad" style="background:rgba(18,18,26,0.5);">
+    <div class="container">
+      <h2>Comunidad $MATE</h2>
+      <p style="text-align:center; font-size:1.45rem; max-width:760px; margin:0 auto 4rem; line-height:1.6;">
+        Juntos vamos más lejos. Vota, participa en sorteos, eventos y construye el futuro. Nadie queda atrás.
+      </p>
+      <div class="social-grid">
+        <a href="https://discord.gg/" target="_blank" class="social-icon">Discord</a>
+        <a href="https://t.me/" target="_blank" class="social-icon">Telegram</a>
+        <a href="https://x.com/MateLabs_" target="_blank" class="social-icon">𝕏</a>
+        <a href="https://www.instagram.com/matelabs_/" target="_blank" class="social-icon">IG</a>
+      </div>
+      <div style="text-align:center; margin-top:6rem;">
+        <a href="https://t.me/" target="_blank" class="btn-primary">Unite a la comunidad →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="roadmap">
+    <div class="container">
+      <h2>Roadmap Galáctico</h2>
+      <div class="roadmap">
+        <div class="phase">
+          <div class="phase-number">1</div>
+          <div class="phase-content">
+            <h4>Fase 1 – MateVerse NFT + Gaming</h4>
+            <p>Lanzamiento NFTs iniciales y primeros juegos funcionales en el universo $MATE.</p>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="phase-number">2</div>
+          <div class="phase-content">
+            <h4>Fase 2 – Staking & Take Profit</h4>
+            <p>Staking con yields + Take Profit mensual automático para holders.</p>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="phase-number">3</div>
+          <div class="phase-content">
+            <h4>Fase 3 – ETFs Comunitarios</h4>
+            <p>Inversión colectiva DAO-style gestionada por la comunidad.</p>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="phase-number">4</div>
+          <div class="phase-content">
+            <h4>Fase 4 – Listados</h4>
+            <p>Lemon Cash + más CEX y DEX regionales.</p>
+          </div>
+        </div>
+        <div class="phase">
+          <div class="phase-number">5</div>
+          <div class="phase-content">
+            <h4>Fase 5 – Ecosistema Completo</h4>
+            <p>Blockchain propia o L2, MateVerse full expansión y adopción masiva.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p style="color:var(--light-gray);">© 2025–2026 $MATE LABS • No deja a nadie atrás. 🚀</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 90, density: { enable:
